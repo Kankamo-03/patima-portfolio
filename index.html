@@ -204,7 +204,7 @@ const titles=[];
 const pad=i=>String(i+1).padStart(2,'0');
 const videos=ids.map((id,i)=>({src:`https://drive.google.com/file/d/${id}/preview`,img:`https://drive.google.com/thumbnail?id=${id}&sz=w480`,title:titles[i]||`Clip ${pad(i)}`}));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const card=(v,i)=>`<button class="vc" data-i="${i}" aria-label="เล่น ${esc(v.title)}"><img class="art" src="${v.img}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="play"></span><span class="lab"><b>${esc(v.title)}</b><small>แตะเพื่อดูคลิป</small></span></button>`;
+const card=(v,i)=>`<button class="vc" data-i="${i}" aria-label="เล่น ${esc(v.title)}"><img class="art" src="${v.img}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.r){this.dataset.r=1;setTimeout(()=>{this.src=this.src.replace('sz=w480','sz=w400')},1200+Math.random()*1500)}else this.remove()"><span class="play"></span><span class="lab"><b>${esc(v.title)}</b><small>แตะเพื่อดูคลิป</small></span></button>`;
 const track=document.getElementById('track');
 track.innerHTML=videos.map(card).join('');
 
