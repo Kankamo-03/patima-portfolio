@@ -81,10 +81,22 @@ h1{font-size:clamp(36px,6.6vw,72px);line-height:1.05;font-weight:700;margin:14px
 @keyframes gl{from{background-position:150% 0,0 0}to{background-position:-150% 0,0 0}}
 .ctl{display:flex;justify-content:center;gap:12px}
 .ctl button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.rdesc{max-width:760px;margin:34px auto 0;padding:0 20px;text-align:center}
+.rdesc small{font-weight:700;color:var(--mauve);font-size:14px}
+.rdesc h3{font-size:clamp(26px,3.6vw,38px);line-height:1.2;margin:6px 0 12px;letter-spacing:-.01em}
+.rdesc p{color:var(--mute);font-size:17px;margin:0 0 18px}
+.rdesc .roles{justify-content:center}
+.rdesc .roles span{padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px}
 </style>
 <section id="reel">
   <div class="stage"><div class="track" id="track"></div></div>
   <div class="ctl"><button id="prev" aria-label="ก่อนหน้า">‹</button><button id="next" aria-label="ถัดไป">›</button></div>
+  <div class="rdesc">
+    <small>✦ ผลงานตัดต่อ · แบรนด์เสื้อสกรีน</small>
+    <h3>เล่าเรื่องเสื้อหนึ่งตัว ให้คนอยากกดสั่ง</h3>
+    <p>คลิปสั้นแนวตั้งสำหรับร้านสกรีนเสื้อ ตั้งแต่เบื้องหลังการสกรีน แพ็กของส่งลูกค้า ไปจนถึงรีวิวลายใหม่ ตัดจังหวะให้กระชับ ใส่ซับไตเติลและกราฟิกให้สนุก ดูง่ายจนจบคลิป และพาคนดูไปถึงการทักสั่งซื้อ</p>
+    <div class="roles"><span>Reels / TikTok</span><span>เบื้องหลังการสกรีน</span><span>รีวิวสินค้า</span><span>ซับไตเติล & กราฟิก</span></div>
+  </div>
 </section>
 
 
@@ -123,7 +135,7 @@ h1{font-size:clamp(36px,6.6vw,72px);line-height:1.05;font-weight:700;margin:14px
 .ig-tabs{display:flex;border-top:1px solid #dbdbdb}
 .ig-tabs span{flex:1;text-align:center;padding:10px 0;font-size:18px;color:#8e8e8e}
 .ig-tabs span.on{color:#000;border-bottom:1px solid #000}
-.ig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;max-height:520px;overflow-y:auto}
+.ig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
 .ig-grid a{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#dfe3ea,#9aa6bb);overflow:hidden}
 .ig-grid a img{width:100%;height:100%;object-fit:cover;display:block}
 .ig-grid a em{position:absolute;top:6px;right:6px;color:#fff;font:700 14px/1 sans-serif;text-shadow:0 1px 3px #0008}
@@ -225,8 +237,8 @@ setTimeout(()=>{track.children[3]?.scrollIntoView({inline:'center',block:'neares
 
 const IG="https://www.instagram.com";
 const hls=["Earth Jump 2026","Interview","Reviews","IntelliTime","Towel","Swift Wrap","Bathrobe","Kids","Customer Says","Celeb"];
-const posts=[["p/Dg10xpIp8ho","12 ธ.ค."],["p/DgzMiIDJ_uw","10 ธ.ค."],["p/DgwvwPlOKR9","10 ธ.ค."],["p/Dgt1NnmtCxz","8 ธ.ค."],["p/DgrauHYHxS_","7 ธ.ค."],["reel/DgpDHyeiG7Y","7 ธ.ค."],["reel/DgmCfOhAcBx","5 ธ.ค."],["p/Dgg8GK4h3OV","3 ธ.ค."],["p/DgefUS2iMaj","2 ธ.ค."],["p/DeYN-AGjQHh","11 ต.ค."],["p/DcXePXIjruu","22 ส.ค."],["p/DcC320sDKyp","14 ส.ค."]];
-const IGIMG=false; /* true เมื่อมีไฟล์ ig/p01.jpg… ig/h01.jpg… ig/av.jpg */
+const posts=[["p/DeYN-AGjQHh","ปักหมุด"],["p/DcXePXIjruu","ปักหมุด"],["p/DcC320sDKyp","ปักหมุด"],["p/Dg10xpIp8ho","12 ธ.ค."],["p/DgzMiIDJ_uw","10 ธ.ค."],["p/DgwvwPlOKR9","10 ธ.ค."],["p/Dgt1NnmtCxz","8 ธ.ค."],["p/DgrauHYHxS_","7 ธ.ค."],["reel/DgpDHyeiG7Y","7 ธ.ค."],["reel/DgmCfOhAcBx","5 ธ.ค."],["p/Dgg8GK4h3OV","3 ธ.ค."],["p/DgefUS2iMaj","2 ธ.ค."]];
+const IGIMG=true; /* true เมื่อมีไฟล์ ig/p01.jpg… ig/h01.jpg… ig/av.jpg */
 document.getElementById('ighl').innerHTML=hls.map((h,i)=>`<a href="${IG}/luck_th.official/" target="_blank" rel="noopener"><span><i${IGIMG?` style="background-image:url(ig/h${pad(i)}.jpg)"`:''}></i></span>${esc(h)}</a>`).join('');
 document.getElementById('iggrid').innerHTML=posts.map(([u,d],i)=>`<a href="${IG}/luck_th.official/${u}/" target="_blank" rel="noopener" aria-label="โพสต์ ${esc(d)}">${IGIMG?`<img src="ig/p${pad(i)}.jpg" alt="" loading="lazy">`:''}${u.startsWith('reel')?'<em>▶</em>':''}<small>${esc(d)}</small></a>`).join('');
 if(IGIMG)document.getElementById('igav').innerHTML='<img src="ig/av.jpg" alt="LUCK">';
